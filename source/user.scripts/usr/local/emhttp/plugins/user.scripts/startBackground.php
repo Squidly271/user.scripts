@@ -25,6 +25,14 @@ file_put_contents($origlogFile,"Full logs for this script are available at $orig
 exec($command,$execOutput,$rc);
 if ( $rc == 0 ) {
   file_put_contents($origlogFile,"Script Finished ".date("M d, Y  H:i.s")."\n\n",FILE_APPEND);
+  if ( $scriptVariables['notifyOnSuccess'] ?? false ) {
+    $notifyCommand = "/usr/local/emhttp/webGui/scripts/notify".
+      " -e ".escapeshellarg("User Scripts").
+      " -i ".escapeshellarg("normal").
+      " -s ".escapeshellarg("User Script '$scriptName' finished successfully").
+      " -d ".escapeshellarg("The script exited with a zero exit code.  Full logs for this script are available at $origlogFile");
+    exec($notifyCommand);
+  }
 } else {
   file_put_contents($origlogFile,"Script Failed ".date("M d, Y  H:i.s")."  (Exit Code: $rc)\n\n",FILE_APPEND);
   if ( $scriptVariables['notifyOnFailure'] ?? true ) {
