@@ -36,7 +36,7 @@ foreach ($userScripts as $script) {
   }
   $id = str_replace(".","-",$script);
   $id = str_replace(" ","",$id);
-  $o .= "<tr><td width='30%' style='text-align:initial'>";
+  $o .= "<tr><td width='30%' style='text-align:initial;white-space:normal;overflow-wrap:anywhere'>";
   $o .= "<font size='2'><span class='ca_nameEdit warning' id='name$id' data-nameName='$scriptName' data-scriptName=".escapeshellarg($script)." style='font-size:1.9rem;cursor:pointer;'><i class='warning fa fa-gear'></i></span>&nbsp;&nbsp;<b><span style='color:#ff8c2f;'>$scriptName</span>&nbsp;</b></font><br>";
   if ( is_file("/boot/config/plugins/user.scripts/scripts/$script/description") ) {
     $description = @file_get_contents("/boot/config/plugins/user.scripts/scripts/$script/description");
